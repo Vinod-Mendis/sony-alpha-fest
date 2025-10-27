@@ -18,7 +18,6 @@ export default function VideoRecorder() {
   const [isRecording, setIsRecording] = useState(false);
   const [recordingTime, setRecordingTime] = useState(0);
   const [countdown, setCountdown] = useState<number | null>(null);
-  const [showPointLabel, setShowPointLabel] = useState(false);
   const [progress, setProgress] = useState(0);
 
   // Video states
@@ -182,7 +181,6 @@ export default function VideoRecorder() {
         setVideoUrl(url);
         setMode("complete");
         setIsRecording(false);
-        setShowPointLabel(false);
         setProgress(0);
         stopGuideAudio();
       };
@@ -194,11 +192,6 @@ export default function VideoRecorder() {
 
       // Play guide audio
       playGuideAudio();
-
-      // Show label after brief delay
-      setTimeout(() => {
-        setShowPointLabel(true);
-      }, 100);
 
       // Progress animation
       const startTime = Date.now();
@@ -258,7 +251,6 @@ export default function VideoRecorder() {
   const resetRecording = () => {
     setIsRecording(false);
     setRecordingTime(0);
-    setShowPointLabel(false);
     setProgress(0);
     setCountdown(null);
 
@@ -417,19 +409,6 @@ export default function VideoRecorder() {
                     {recordingTime}s / {RECORDING_DURATION}s
                   </span>
                 </div>
-              </div>
-            )}
-
-            {/* Point Label */}
-            {showPointLabel && (
-              <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-bounce">
-                <h2
-                  className="text-4xl md:text-6xl lg:text-7xl font-bold text-[#00f2ea] text-center drop-shadow-[0_4px_10px_rgba(255,0,80,1)]"
-                  style={{
-                    textShadow: "2px 4px 10px #ff0050",
-                  }}>
-                  Point at the Product
-                </h2>
               </div>
             )}
 
